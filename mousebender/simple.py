@@ -212,8 +212,9 @@ def from_project_index_html(html: str) -> ProjectIndex_1_0:
 
 class _ArchiveLinkHTMLParser(html.parser.HTMLParser):
     def __init__(self) -> None:
-        self.archive_links: List[Dict[str, Any]] = []
+        """TODO: Implement this function"""
         super().__init__()
+        self.archive_links: List[Dict[str, Any]] = []
 
     def handle_starttag(
         self, tag: str, attrs_list: list[tuple[str, Optional[str]]]
