@@ -316,9 +316,9 @@ def from_project_details_html(html: str, name: str) -> ProjectDetails_1_0:
         if "metadata" in archive_link:
             algorithm, value = archive_link["metadata"]
             if algorithm:
-                details["dist-info-metadata"] = {algorithm: value}
-            else:
                 details["dist-info-metadata"] = True
+            else:
+                details["dist-info-metadata"] = {algorithm: value}
         for key in {"requires-python", "yanked", "gpg-sig"}:
             if key in archive_link:
                 details[key] = archive_link[key]  # type: ignore
