@@ -342,10 +342,6 @@ def parse_project_index(data: str, content_type: str) -> ProjectIndex:
     """
     if content_type == ACCEPT_JSON_V1:
         return json.loads(data)
-    elif any(content_type.startswith(mime_type) for mime_type in _ACCEPT_HTML_VALUES):
-        return from_project_index_html(data)
-    else:
-        raise UnsupportedMIMEType(f"Unsupported MIME type: {content_type}")
 
 
 def parse_project_details(data: str, content_type: str, name: str) -> ProjectDetails:
