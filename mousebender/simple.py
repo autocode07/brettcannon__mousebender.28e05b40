@@ -192,7 +192,6 @@ class _SimpleIndexHTMLParser(html.parser.HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag != "a":
             return
-        self._parsing_anchor = False
 
     def handle_data(self, data: str) -> None:
         if self._parsing_anchor:
