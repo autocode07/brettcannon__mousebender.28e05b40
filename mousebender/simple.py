@@ -211,9 +211,6 @@ def from_project_index_html(html: str) -> ProjectIndex_1_0:
 
 
 class _ArchiveLinkHTMLParser(html.parser.HTMLParser):
-    def __init__(self) -> None:
-        self.archive_links: List[Dict[str, Any]] = []
-        super().__init__()
 
     def handle_starttag(
         self, tag: str, attrs_list: list[tuple[str, Optional[str]]]
@@ -280,6 +277,9 @@ class _ArchiveLinkHTMLParser(html.parser.HTMLParser):
             args["metadata"] = metadata
 
         self.archive_links.append(args)
+    def __init__(self) -> None:
+        self.archive_links: List[Dict[str, Any]] = []
+        super().__init__()
 
 
 def create_project_url(base_url: str, project_name: str) -> str:
