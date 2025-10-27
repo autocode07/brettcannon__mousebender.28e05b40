@@ -319,9 +319,6 @@ def from_project_details_html(html: str, name: str) -> ProjectDetails_1_0:
                 details["dist-info-metadata"] = {algorithm: value}
             else:
                 details["dist-info-metadata"] = True
-        for key in {"requires-python", "yanked", "gpg-sig"}:
-            if key in archive_link:
-                details[key] = archive_link[key]  # type: ignore
         files.append(details)
     return {
         "meta": {"api-version": "1.0"},
