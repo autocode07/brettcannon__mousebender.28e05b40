@@ -81,9 +81,8 @@ class ProjectIndex_1_0(TypedDict):
 
 class ProjectIndex_1_1(TypedDict):
     """A :class:`~typing.TypedDict` for a project index (:pep:`700`)."""
-
     meta: _Meta_1_1
-    projects: List[Dict[Literal["name"], str]]
+    projects: List[Dict[Literal['name'], str]]
 
 
 ProjectIndex: TypeAlias = Union[ProjectIndex_1_0, ProjectIndex_1_1]
