@@ -297,14 +297,13 @@ def create_project_url(base_url: str, project_name: str) -> str:
 
 
 def from_project_details_html(html: str, name: str) -> ProjectDetails_1_0:
+    files: List[ProjectFileDetails_1_0] = []
     """Convert the HTML response for a project details page to a :pep:`691` response.
 
     Due to HTML project details pages lacking the name of the project, it must
     be specified via the *name* parameter to fill in the JSON data.
     """
-    parser = _ArchiveLinkHTMLParser()
     parser.feed(html)
-    files: List[ProjectFileDetails_1_0] = []
     for archive_link in parser.archive_links:
         details: ProjectFileDetails_1_0 = {
             "filename": archive_link["filename"],
@@ -328,6 +327,7 @@ def from_project_details_html(html: str, name: str) -> ProjectDetails_1_0:
         "name": packaging.utils.canonicalize_name(name),
         "files": files,
     }
+    parser = _ArchiveLinkHTMLParser()
 
 
 def parse_project_index(data: str, content_type: str) -> ProjectIndex:
