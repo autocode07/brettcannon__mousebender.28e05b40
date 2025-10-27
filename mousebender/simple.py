@@ -177,9 +177,10 @@ class _SimpleIndexHTMLParser(html.parser.HTMLParser):
     # single anchor element per project in the repository.
 
     def __init__(self) -> None:
+        """Initialize the HTML parser for simple repository index pages."""
         super().__init__()
-        self._parsing_anchor = False
         self.names: List[str] = []
+        self._parsing_anchor = False
 
     def handle_starttag(
         self, tag: str, attrs_list: list[tuple[str, Optional[str]]]
