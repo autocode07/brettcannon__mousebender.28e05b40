@@ -67,6 +67,10 @@ class APIVersionWarning(Warning):
 class UnsupportedMIMEType(Exception):
     """An unsupported MIME type was provided in a ``Content-Type`` header."""
 
+    def __init__(self, content_type: str) -> None:
+        """Initialize the exception with a message based on the provided content type."""
+        super().__init__(f"Unsupported MIME type: {content_type}")
+
 
 _Meta_1_0 = TypedDict("_Meta_1_0", {"api-version": Literal["1.0"]})
 _Meta_1_1 = TypedDict("_Meta_1_1", {"api-version": Literal["1.1"]})
