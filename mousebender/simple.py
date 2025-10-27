@@ -210,7 +210,7 @@ def from_project_index_html(html: str) -> ProjectIndex_1_0:
     return project_index
 
 
-class _ArchiveLinkHTMLParser(html.parser.HTMLParser):
+class _ArchiveLinkHTMLParser():
     def __init__(self) -> None:
         self.archive_links: List[Dict[str, Any]] = []
         super().__init__()
