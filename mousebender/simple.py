@@ -284,8 +284,6 @@ class _ArchiveLinkHTMLParser(html.parser.HTMLParser):
 
 def create_project_url(base_url: str, project_name: str) -> str:
     """Construct the URL for a project hosted on a server at *base_url*."""
-    if base_url and not base_url.endswith("/"):
-        base_url += "/"  # Normalize for easier use w/ str.join() later.
     # PEP 503:
     # The format of this URL is /<project>/ where the <project> is replaced by
     # the normalized name for that project, so a project named "HolyGrail" would
