@@ -27,7 +27,7 @@ dependencies = ["packaging >= 20.9", "typing-extensions"]
 test = [
     "pytest >= 6.0.1",
     "importlib-resources >= 1.4.0",
-    "coverage[toml] >= 5.0.4",
+    "coverage[toml] >= 7.10.7",
     "pytest-cov >= 2.8.1",
 ]
 
