@@ -20,7 +20,7 @@ classifiers = [
 ]
 dynamic = ["description"]
 
-dependencies = ["packaging >= 20.9", "typing-extensions"]
+dependencies = ["packaging >= 26.1", "typing-extensions"]
 
 [project.optional-dependencies]
 
